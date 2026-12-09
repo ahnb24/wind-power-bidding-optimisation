@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#PBS -N phase1-window
+#PBS -l nodes=1:ppn=1
+#PBS -l mem=1gb
+#PBS -l walltime=00:45:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit this script with qsub from the project root.}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -m wind_bidding.phase1_dataset "${PHASE1_STAGE:?Set PHASE1_STAGE to market, build or assemble.}" \
+    --shard "${PHASE1_SHARD:-0}" --shards "${PHASE1_SHARDS:-1}"

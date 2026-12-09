@@ -1,0 +1,12 @@
+[sample]
+delivery_start = 2024-02-05
+delivery_days = 7
+decision_time_utc = 2024-02-04T09:30:00Z
+
+[weather]
+reference_time = 2024-02-04T00:00:00Z
+lead_hours = 24
+west = -12.0
+east = 5.0
+south = 49.0
+north = 62.0

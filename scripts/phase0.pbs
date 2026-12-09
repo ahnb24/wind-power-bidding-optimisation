@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#PBS -N wind-phase0
+#PBS -l nodes=1:ppn=1
+#PBS -l mem=1gb
+#PBS -l walltime=00:10:00
+#PBS -j oe
+
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?Submit this script with qsub from the project root.}"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+.venv/bin/python -m wind_bidding.phase0
+.venv/bin/pytest -q
+.venv/bin/ruff check .

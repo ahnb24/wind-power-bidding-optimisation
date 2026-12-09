@@ -1,0 +1,28 @@
+[experiment]
+dataset = ".phase2/pilot"
+references = ".phase2/source"
+phase2_results = "results/phase2"
+phase2_config = "configs/phase2.toml"
+evaluation_start = 2024-04-01
+validation_starts = [2024-03-01, 2024-03-08, 2024-03-15, 2024-03-22]
+market_buffer_hours = 24
+market_window_periods = 48
+seed = 20240201
+
+[[candidates]]
+depth = 2
+rounds = 140
+learning_rate = 0.05
+min_leaf = 40
+
+[[candidates]]
+depth = 3
+rounds = 220
+learning_rate = 0.04
+min_leaf = 32
+
+[[candidates]]
+depth = 4
+rounds = 260
+learning_rate = 0.04
+min_leaf = 36

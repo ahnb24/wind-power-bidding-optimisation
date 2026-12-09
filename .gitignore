@@ -1,0 +1,15 @@
+.bootstrap/
+.cache/
+.phase0/
+.phase1/
+.phase2/
+.python/
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+results/
+!docs/results/
+*.part

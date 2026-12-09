@@ -1,0 +1,16 @@
+[pilot]
+first_auction_day = 2024-04-01
+last_auction_day = 2024-04-30
+decision_time_uk = 09:30:00
+portfolio_capacity_mw = 100.0
+auction_lot_mw = 0.1
+
+[sensitivity]
+reference_alpha = 0.95
+reference_risk_weight = 1.0
+risk_weights = [0.0, 0.25, 0.5, 1.0, 2.0, 5.0]
+other_confidence_levels = [0.90, 0.975]
+reduced_path_counts = [16, 32]
+subsample_repeats = 3
+subsample_seed = 20240401
+additional_exposure_costs_gbp_mwh = [1.0, 5.0]

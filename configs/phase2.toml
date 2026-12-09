@@ -1,0 +1,18 @@
+[evaluation]
+dataset = "data/phase1/pilot-2024-02-01_2024-04-30"
+validation_start = 2024-03-01
+evaluation_start = 2024-04-01
+observation_buffer_minutes = 30
+ridge_alpha = 10.0
+bootstrap_replicates = 1000
+bootstrap_block_days = 3
+seed = 20240201
+
+[curve]
+cut_in_ms = 3.0
+rated_ms = 12.0
+cut_out_ms = 25.0
+
+[official]
+elexon_buffer_minutes = 5
+neso_buffer_minutes = 15

@@ -1,0 +1,18 @@
+[inputs]
+dataset = ".phase2/pilot"
+phase2 = "results/phase2"
+phase3 = "results/phase3"
+phase4 = "results/phase4"
+phase5 = "results/phase5"
+
+[pilot]
+first_auction_day = 2024-04-01
+last_auction_day = 2024-04-30
+decision_time_uk = 09:30:00
+wind_quantiles = [0.25, 0.50, 0.75]
+revenue_tail_alpha = 0.95
+
+[uncertainty]
+bootstrap_block_days = 3
+bootstrap_replicates = 4000
+seed = 20240401

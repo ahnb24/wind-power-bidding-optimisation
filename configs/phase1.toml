@@ -1,0 +1,14 @@
+[auction]
+delivery_day = 2024-02-05
+decision_time_uk = 09:30:00
+
+[window]
+first_delivery_day = 2024-02-01
+last_delivery_day = 2024-04-30
+
+[weather]
+release_lag_hours = 6
+west = -12.0
+east = 5.0
+south = 49.0
+north = 62.0

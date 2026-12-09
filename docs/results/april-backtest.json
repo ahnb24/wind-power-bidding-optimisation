@@ -1,0 +1,908 @@
+{
+  "freeze_manifest": {
+    "sha256": "3204cdd883f514e65cd15b35098c3f3792c223029017a9b1ac03b5fec20d402b",
+    "bytes": 4119
+  },
+  "outcomes": {
+    "sha256": "375a9809f0b7251c5613c8c069f6aa69d37e394cd09cb3cc31936c8c7af5175b",
+    "bytes": 238574
+  },
+  "benchmark": "physical",
+  "reference_cvar_strategy": "risk_weight_1",
+  "auction_days": 30,
+  "products": 720,
+  "settlement_intervals": 1440,
+  "settlement_rows": 23100,
+  "pilot": {
+    "first_auction_day": "2024-04-01",
+    "last_auction_day": "2024-04-30",
+    "decision_time_uk": "09:30:00",
+    "wind_quantiles": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "revenue_tail_alpha": 0.95
+  },
+  "uncertainty": {
+    "bootstrap_block_days": 3,
+    "bootstrap_replicates": 4000,
+    "seed": 20240401
+  },
+  "ml_selection": {
+    "name": "xgboost_weather_history",
+    "validation_rows": 1458,
+    "cutoff_utc": "2024-03-31T08:30:00+00:00",
+    "validation_mae_system_mw": {
+      "xgboost_weather_history": 1256.90025407035,
+      "xgboost_weather_only": 1268.6682611159335,
+      "lightgbm_hybrid": 1270.0957132033027,
+      "lightgbm_weather_only": 1270.8183500279147,
+      "lightgbm_weather_history": 1274.6241312899508,
+      "xgboost_hybrid": 1279.3755801083212,
+      "xgboost_direct": 1307.1347169392066,
+      "lightgbm_direct": 1319.9917751602184,
+      "xgboost_no_weather": 3632.4344721873927,
+      "lightgbm_no_weather": 3717.0522356335373
+    }
+  },
+  "market": {
+    "negative_day_ahead_products": 53,
+    "negative_imbalance_intervals": 224
+  },
+  "strategies": {
+    "deterministic": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1330135.2040898965,
+      "day_ahead_revenue_gbp": 1561418.0,
+      "imbalance_cashflow_gbp": -231282.79591010368,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 42.801551082178065,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": -82512.07998559202,
+      "absolute_imbalance_mwh": 36673.291529907416,
+      "mean_absolute_imbalance_mwh_per_interval": 25.467563562435707,
+      "shortfall_frequency": 0.3263888888888889,
+      "surplus_frequency": 0.6736111111111112,
+      "mean_daily_revenue_gbp": 44337.84013632988,
+      "daily_revenue_std_gbp": 19789.616316176634,
+      "daily_lower_revenue_var_gbp": 12311.256270570184,
+      "daily_lower_tail_revenue_gbp": 510.27201544280433,
+      "daily_incremental_downside_deviation_gbp": 10066.89910610733,
+      "maximum_incremental_drawdown_gbp": 116828.89744352322,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": -5390.220112120902,
+          "incremental_revenue_gbp": -23795.097670694115
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 12311.256270570184,
+          "incremental_revenue_gbp": -537.390707424892
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 20023.910374965275,
+          "incremental_revenue_gbp": 4366.613453904492
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": -2750.4026661864004,
+        "total_gbp": -82512.07998559202,
+        "paired_95pct_interval_gbp_per_day": [
+          -6756.014036774247,
+          1507.539642372022
+        ],
+        "days_ahead": 12,
+        "days_behind": 18
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 22930.292106160796,
+      "median_solver_runtime_seconds": 0.004314249999879394
+    },
+    "deterministic_ml": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1418332.4728469723,
+      "day_ahead_revenue_gbp": 1388875.8318294717,
+      "imbalance_cashflow_gbp": 29456.641017500613,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.63959332961823,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 5685.188771483771,
+      "absolute_imbalance_mwh": 3382.5396528555166,
+      "mean_absolute_imbalance_mwh_per_interval": 2.348985870038553,
+      "shortfall_frequency": 0.4652777777777778,
+      "surplus_frequency": 0.5347222222222222,
+      "mean_daily_revenue_gbp": 47277.749094899074,
+      "daily_revenue_std_gbp": 19473.86464411299,
+      "daily_lower_revenue_var_gbp": 13656.811967260635,
+      "daily_lower_tail_revenue_gbp": 10386.734019961532,
+      "daily_incremental_downside_deviation_gbp": 839.8680407103998,
+      "maximum_incremental_drawdown_gbp": 4694.352846383785,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 8751.695046311976,
+          "incremental_revenue_gbp": 4854.360328239738
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 13656.811967260635,
+          "incremental_revenue_gbp": 808.1649892655596
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 15380.959099025917,
+          "incremental_revenue_gbp": -276.33782203486487
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 189.50629238279237,
+        "total_gbp": 5685.188771483771,
+        "paired_95pct_interval_gbp_per_day": [
+          -243.38664300046008,
+          679.143352536298
+        ],
+        "days_ahead": 20,
+        "days_behind": 10
+      }
+    },
+    "elexon_peak": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1423866.1652558427,
+      "day_ahead_revenue_gbp": 1495802.9362171164,
+      "imbalance_cashflow_gbp": -71936.77096127401,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.81765839968258,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 11218.881180354101,
+      "absolute_imbalance_mwh": 5497.090089648752,
+      "mean_absolute_imbalance_mwh_per_interval": 3.817423673367189,
+      "shortfall_frequency": 0.6534722222222222,
+      "surplus_frequency": 0.34652777777777777,
+      "mean_daily_revenue_gbp": 47462.20550852809,
+      "daily_revenue_std_gbp": 20022.54852981932,
+      "daily_lower_revenue_var_gbp": 13296.201734110282,
+      "daily_lower_tail_revenue_gbp": 4897.5537319300565,
+      "daily_incremental_downside_deviation_gbp": 1012.5878531757083,
+      "maximum_incremental_drawdown_gbp": 7011.343230346453,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 698.2297308399332,
+          "incremental_revenue_gbp": -3199.1049872323047
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 13296.201734110282,
+          "incremental_revenue_gbp": 447.5547561152069
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16029.154360340603,
+          "incremental_revenue_gbp": 371.8574392798215
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 373.9627060118034,
+        "total_gbp": 11218.881180354101,
+        "paired_95pct_interval_gbp_per_day": [
+          -247.052866351517,
+          953.076870173405
+        ],
+        "days_ahead": 19,
+        "days_behind": 11
+      }
+    },
+    "mean_wind": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1420604.5418988578,
+      "day_ahead_revenue_gbp": 1417365.0547058706,
+      "imbalance_cashflow_gbp": 3239.4871929874225,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.71270475414672,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 7957.257823369453,
+      "absolute_imbalance_mwh": 3115.704890044283,
+      "mean_absolute_imbalance_mwh_per_interval": 2.1636839514196406,
+      "shortfall_frequency": 0.4666666666666667,
+      "surplus_frequency": 0.5333333333333333,
+      "mean_daily_revenue_gbp": 47353.48472996193,
+      "daily_revenue_std_gbp": 19370.16624447707,
+      "daily_lower_revenue_var_gbp": 14034.15425341118,
+      "daily_lower_tail_revenue_gbp": 10628.246246669332,
+      "daily_incremental_downside_deviation_gbp": 951.5453252767472,
+      "maximum_incremental_drawdown_gbp": 5085.6581551085765,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 8925.292243298403,
+          "incremental_revenue_gbp": 5027.957525226165
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 14034.15425341118,
+          "incremental_revenue_gbp": 1185.507275416104
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16081.62014794881,
+          "incremental_revenue_gbp": 424.32322688802844
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 265.24192744564846,
+        "total_gbp": 7957.257823369453,
+        "paired_95pct_interval_gbp_per_day": [
+          -206.76234770136068,
+          797.5359893397319
+        ],
+        "days_ahead": 20,
+        "days_behind": 10
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 13810.922770293002
+    },
+    "neso_day_ahead": {
+      "attainable": true,
+      "complete_auction_coverage": false,
+      "auction_days_with_bids": 30,
+      "products": 30,
+      "net_revenue_gbp": 43953.780511815996,
+      "day_ahead_revenue_gbp": 44772.84691128203,
+      "imbalance_cashflow_gbp": -819.0663994660343,
+      "fees_gbp": 0.0,
+      "generation_mwh": 1297.6803997452607,
+      "revenue_per_generated_mwh_gbp": 33.871036751764365,
+      "matched_benchmark_revenue_gbp": 43459.647470621094,
+      "matched_incremental_revenue_gbp": 494.1330411948892,
+      "absolute_imbalance_mwh": 207.67648067408024,
+      "mean_absolute_imbalance_mwh_per_interval": 3.4612746779013372,
+      "shortfall_frequency": 0.55,
+      "surplus_frequency": 0.45
+    },
+    "perfect_foresight": {
+      "attainable": false,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 2271710.6805743836,
+      "day_ahead_revenue_gbp": 2134279.0,
+      "imbalance_cashflow_gbp": 137431.6805743836,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 73.09989273238013,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 859063.3964988951,
+      "absolute_imbalance_mwh": 36582.66300886689,
+      "mean_absolute_imbalance_mwh_per_interval": 25.404627089490894,
+      "shortfall_frequency": 0.5888888888888889,
+      "surplus_frequency": 0.4111111111111111,
+      "mean_daily_revenue_gbp": 75723.68935247946,
+      "daily_revenue_std_gbp": 19144.109233811712,
+      "daily_lower_revenue_var_gbp": 42187.11855923095,
+      "daily_lower_tail_revenue_gbp": 38925.53692037083,
+      "daily_incremental_downside_deviation_gbp": 0.0,
+      "maximum_incremental_drawdown_gbp": 0.0,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 37294.74610094077,
+          "incremental_revenue_gbp": 24446.099122945696
+        },
+        {
+          "date": "2024-04-27",
+          "net_revenue_gbp": 42187.11855923095,
+          "incremental_revenue_gbp": 12606.678483721138
+        },
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 46361.2798878791,
+          "incremental_revenue_gbp": 27956.402329305885
+        }
+      ]
+    },
+    "persistence": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1408722.1840867933,
+      "day_ahead_revenue_gbp": 1483894.8110027919,
+      "imbalance_cashflow_gbp": -75172.62691599941,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.33035013086782,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": -3925.099988695534,
+      "absolute_imbalance_mwh": 11883.138196247492,
+      "mean_absolute_imbalance_mwh_per_interval": 8.252179302949648,
+      "shortfall_frequency": 0.4756944444444444,
+      "surplus_frequency": 0.5243055555555556,
+      "mean_daily_revenue_gbp": 46957.40613622645,
+      "daily_revenue_std_gbp": 17940.02175100507,
+      "daily_lower_revenue_var_gbp": 16141.523202708007,
+      "daily_lower_tail_revenue_gbp": 13645.14072988433,
+      "daily_incremental_downside_deviation_gbp": 4787.713522015465,
+      "maximum_incremental_drawdown_gbp": 31148.605982200348,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 12396.949493472488,
+          "incremental_revenue_gbp": 8499.614775400249
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16141.523202708007,
+          "incremental_revenue_gbp": 484.22628164722585
+        },
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 17609.943741429277,
+          "incremental_revenue_gbp": -794.9338171439373
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": -130.83666628985114,
+        "total_gbp": -3925.099988695534,
+        "paired_95pct_interval_gbp_per_day": [
+          -1852.9100291486734,
+          1453.4453000953847
+        ],
+        "days_ahead": 15,
+        "days_behind": 15
+      }
+    },
+    "physical": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1412647.2840754886,
+      "day_ahead_revenue_gbp": 1278590.8115136463,
+      "imbalance_cashflow_gbp": 134056.47256184247,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.45665335715056,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 0.0,
+      "absolute_imbalance_mwh": 5150.780996830065,
+      "mean_absolute_imbalance_mwh_per_interval": 3.5769312477986563,
+      "shortfall_frequency": 0.33819444444444446,
+      "surplus_frequency": 0.6618055555555555,
+      "mean_daily_revenue_gbp": 47088.24280251629,
+      "daily_revenue_std_gbp": 20045.253922258427,
+      "daily_lower_revenue_var_gbp": 12848.646977995075,
+      "daily_lower_tail_revenue_gbp": 6881.105471379855,
+      "daily_incremental_downside_deviation_gbp": 0.0,
+      "maximum_incremental_drawdown_gbp": 0.0,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 3897.334718072238,
+          "incremental_revenue_gbp": 0.0
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 12848.646977995075,
+          "incremental_revenue_gbp": 0.0
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 15657.29692106078,
+          "incremental_revenue_gbp": 0.0
+        }
+      ]
+    },
+    "risk_weight_0": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1330135.2040898965,
+      "day_ahead_revenue_gbp": 1561418.0,
+      "imbalance_cashflow_gbp": -231282.79591010368,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 42.801551082178065,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": -82512.07998559202,
+      "absolute_imbalance_mwh": 36673.291529907416,
+      "mean_absolute_imbalance_mwh_per_interval": 25.467563562435707,
+      "shortfall_frequency": 0.3263888888888889,
+      "surplus_frequency": 0.6736111111111112,
+      "mean_daily_revenue_gbp": 44337.84013632988,
+      "daily_revenue_std_gbp": 19789.616316176634,
+      "daily_lower_revenue_var_gbp": 12311.256270570184,
+      "daily_lower_tail_revenue_gbp": 510.27201544280433,
+      "daily_incremental_downside_deviation_gbp": 10066.89910610733,
+      "maximum_incremental_drawdown_gbp": 116828.89744352322,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": -5390.220112120902,
+          "incremental_revenue_gbp": -23795.097670694115
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 12311.256270570184,
+          "incremental_revenue_gbp": -537.390707424892
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 20023.910374965275,
+          "incremental_revenue_gbp": 4366.613453904492
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": -2750.4026661864004,
+        "total_gbp": -82512.07998559202,
+        "paired_95pct_interval_gbp_per_day": [
+          -6756.014036774247,
+          1507.539642372022
+        ],
+        "days_ahead": 12,
+        "days_behind": 18
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 22930.292106160796,
+      "median_solver_runtime_seconds": 0.008693550000316463
+    },
+    "risk_weight_0.25": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1466094.5385038361,
+      "day_ahead_revenue_gbp": 1713781.6142869627,
+      "imbalance_cashflow_gbp": -247687.07578312603,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 47.17649761327061,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 53447.25442834774,
+      "absolute_imbalance_mwh": 33685.347153261195,
+      "mean_absolute_imbalance_mwh_per_interval": 23.39260218976472,
+      "shortfall_frequency": 0.4388888888888889,
+      "surplus_frequency": 0.5611111111111111,
+      "mean_daily_revenue_gbp": 48869.81795012787,
+      "daily_revenue_std_gbp": 19256.412229882942,
+      "daily_lower_revenue_var_gbp": 15322.347544736132,
+      "daily_lower_tail_revenue_gbp": 13519.261398486266,
+      "daily_incremental_downside_deviation_gbp": 5521.212031063178,
+      "maximum_incremental_drawdown_gbp": 29988.72165762741,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 12617.71832536133,
+          "incremental_revenue_gbp": -5787.159233211884
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 15322.347544736132,
+          "incremental_revenue_gbp": 2473.7005667410576
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 22348.91037496527,
+          "incremental_revenue_gbp": 6691.613453904492
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 1781.5751476115913,
+        "total_gbp": 53447.25442834774,
+        "paired_95pct_interval_gbp_per_day": [
+          -1258.3144682843415,
+          4860.212356222983
+        ],
+        "days_ahead": 21,
+        "days_behind": 9
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 16805.949307793042,
+      "median_solver_runtime_seconds": 0.021318899998732377
+    },
+    "risk_weight_0.5": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1459579.259473414,
+      "day_ahead_revenue_gbp": 1689608.0534171925,
+      "imbalance_cashflow_gbp": -230028.79394377832,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 46.96684670907846,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 46931.97539792574,
+      "absolute_imbalance_mwh": 32760.082010276852,
+      "mean_absolute_imbalance_mwh_per_interval": 22.750056951581147,
+      "shortfall_frequency": 0.45,
+      "surplus_frequency": 0.55,
+      "mean_daily_revenue_gbp": 48652.64198244713,
+      "daily_revenue_std_gbp": 18996.365296807377,
+      "daily_lower_revenue_var_gbp": 15752.64882288921,
+      "daily_lower_tail_revenue_gbp": 11407.977599579986,
+      "daily_incremental_downside_deviation_gbp": 4886.1127064300845,
+      "maximum_incremental_drawdown_gbp": 31005.778851487383,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 9235.64198792537,
+          "incremental_revenue_gbp": -9169.235570647845
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 15752.64882288921,
+          "incremental_revenue_gbp": 2904.001844894135
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 22348.91037496527,
+          "incremental_revenue_gbp": 6691.613453904492
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 1564.3991799308578,
+        "total_gbp": 46931.97539792574,
+        "paired_95pct_interval_gbp_per_day": [
+          -1489.341311678071,
+          4901.4478232820165
+        ],
+        "days_ahead": 17,
+        "days_behind": 13
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 16083.017629345437,
+      "median_solver_runtime_seconds": 0.021636750003381167
+    },
+    "risk_weight_1": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1475694.894620101,
+      "day_ahead_revenue_gbp": 1693752.8124048228,
+      "imbalance_cashflow_gbp": -218057.91778472174,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 47.485421195966524,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 63047.610544612326,
+      "absolute_imbalance_mwh": 32405.82076894346,
+      "mean_absolute_imbalance_mwh_per_interval": 22.50404220065518,
+      "shortfall_frequency": 0.4666666666666667,
+      "surplus_frequency": 0.5333333333333333,
+      "mean_daily_revenue_gbp": 49189.829820670035,
+      "daily_revenue_std_gbp": 18220.538861835004,
+      "daily_lower_revenue_var_gbp": 16393.738425266736,
+      "daily_lower_tail_revenue_gbp": 11208.301691581659,
+      "daily_incremental_downside_deviation_gbp": 4710.71556430403,
+      "maximum_incremental_drawdown_gbp": 22474.711943687584,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 8615.583324739113,
+          "incremental_revenue_gbp": -9789.2942338341
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 16393.738425266736,
+          "incremental_revenue_gbp": 3545.0914472716604
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 20977.7901789751,
+          "incremental_revenue_gbp": 5320.493257914319
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 2101.5870181537443,
+        "total_gbp": 63047.610544612326,
+        "paired_95pct_interval_gbp_per_day": [
+          -588.8702974350008,
+          5242.402108128633
+        ],
+        "days_ahead": 17,
+        "days_behind": 13
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 15165.949165416421,
+      "median_solver_runtime_seconds": 0.020478250000451226
+    },
+    "risk_weight_2": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1463367.5006084987,
+      "day_ahead_revenue_gbp": 1699391.7221821158,
+      "imbalance_cashflow_gbp": -236024.22157361734,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 47.08874604378999,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 50720.21653301022,
+      "absolute_imbalance_mwh": 31875.772008841257,
+      "mean_absolute_imbalance_mwh_per_interval": 22.13595278391754,
+      "shortfall_frequency": 0.48125,
+      "surplus_frequency": 0.51875,
+      "mean_daily_revenue_gbp": 48778.91668694995,
+      "daily_revenue_std_gbp": 18121.495456161105,
+      "daily_lower_revenue_var_gbp": 16427.649630221098,
+      "daily_lower_tail_revenue_gbp": 11219.605426566466,
+      "daily_incremental_downside_deviation_gbp": 4557.494815407719,
+      "maximum_incremental_drawdown_gbp": 22695.282772495688,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 8615.583324739144,
+          "incremental_revenue_gbp": -9789.29423383407
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 16427.649630221098,
+          "incremental_revenue_gbp": 3579.002652226022
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 19042.797261652784,
+          "incremental_revenue_gbp": 3385.500340592001
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 1690.673884433674,
+        "total_gbp": 50720.21653301022,
+        "paired_95pct_interval_gbp_per_day": [
+          -754.8703521148703,
+          4495.8785948912055
+        ],
+        "days_ahead": 16,
+        "days_behind": 14
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 15081.936536717803,
+      "median_solver_runtime_seconds": 0.021348999995097984
+    },
+    "risk_weight_5": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1470164.965684034,
+      "day_ahead_revenue_gbp": 1714518.0458333374,
+      "imbalance_cashflow_gbp": -244353.08014930363,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 47.30747722823293,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 57517.68160854545,
+      "absolute_imbalance_mwh": 31651.293116331057,
+      "mean_absolute_imbalance_mwh_per_interval": 21.98006466411879,
+      "shortfall_frequency": 0.49236111111111114,
+      "surplus_frequency": 0.5076388888888889,
+      "mean_daily_revenue_gbp": 49005.498856134465,
+      "daily_revenue_std_gbp": 18442.750603365228,
+      "daily_lower_revenue_var_gbp": 16427.649630221124,
+      "daily_lower_tail_revenue_gbp": 9740.749972960366,
+      "daily_incremental_downside_deviation_gbp": 4762.177090386083,
+      "maximum_incremental_drawdown_gbp": 22533.335486035234,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-13",
+          "net_revenue_gbp": 6397.300144329978,
+          "incremental_revenue_gbp": -12007.577414243236
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 16427.649630221124,
+          "incremental_revenue_gbp": 3579.002652226048
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16619.72670467031,
+          "incremental_revenue_gbp": 962.4297836095294
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 1917.2560536181816,
+        "total_gbp": 57517.68160854545,
+        "paired_95pct_interval_gbp_per_day": [
+          -532.751697723442,
+          4739.955792217214
+        ],
+        "days_ahead": 17,
+        "days_behind": 13
+      },
+      "mean_predicted_minus_realised_revenue_gbp_per_day": 14564.867916183672,
+      "median_solver_runtime_seconds": 0.020673949999036267
+    },
+    "wind_q0.25": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1402480.2498193015,
+      "day_ahead_revenue_gbp": 1216997.8584506386,
+      "imbalance_cashflow_gbp": 185482.39136866227,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.12949500908759,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": -10167.034256187273,
+      "absolute_imbalance_mwh": 4591.842312241914,
+      "mean_absolute_imbalance_mwh_per_interval": 3.1887793835013296,
+      "shortfall_frequency": 0.20277777777777778,
+      "surplus_frequency": 0.7972222222222223,
+      "mean_daily_revenue_gbp": 46749.34166064338,
+      "daily_revenue_std_gbp": 19314.950769288924,
+      "daily_lower_revenue_var_gbp": 13268.106853353727,
+      "daily_lower_tail_revenue_gbp": 10790.840962988583,
+      "daily_incremental_downside_deviation_gbp": 1475.9281250435345,
+      "maximum_incremental_drawdown_gbp": 16909.729720025993,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 9552.208017806006,
+          "incremental_revenue_gbp": 5654.873299733768
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 13268.106853353727,
+          "incremental_revenue_gbp": 419.45987535865095
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16075.488896076065,
+          "incremental_revenue_gbp": 418.1919750152837
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": -338.9011418729091,
+        "total_gbp": -10167.034256187273,
+        "paired_95pct_interval_gbp_per_day": [
+          -948.948622195354,
+          313.2281549528887
+        ],
+        "days_ahead": 15,
+        "days_behind": 15
+      }
+    },
+    "wind_q0.5": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1416287.0456147818,
+      "day_ahead_revenue_gbp": 1395374.732392833,
+      "imbalance_cashflow_gbp": 20912.31322194897,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 45.57377486402594,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 3639.761539293527,
+      "absolute_imbalance_mwh": 3317.610617319937,
+      "mean_absolute_imbalance_mwh_per_interval": 2.303896262027734,
+      "shortfall_frequency": 0.4576388888888889,
+      "surplus_frequency": 0.5423611111111111,
+      "mean_daily_revenue_gbp": 47209.56818715939,
+      "daily_revenue_std_gbp": 19486.546070682954,
+      "daily_lower_revenue_var_gbp": 13485.287210362947,
+      "daily_lower_tail_revenue_gbp": 9940.065916825792,
+      "daily_incremental_downside_deviation_gbp": 916.2063321089596,
+      "maximum_incremental_drawdown_gbp": 6582.834021898115,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 8167.455270057208,
+          "incremental_revenue_gbp": 4270.120551984969
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 13485.287210362947,
+          "incremental_revenue_gbp": 636.6402323678711
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 16061.865135909682,
+          "incremental_revenue_gbp": 404.56821484890145
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 121.32538464311757,
+        "total_gbp": 3639.761539293527,
+        "paired_95pct_interval_gbp_per_day": [
+          -326.0791500296531,
+          620.1936584438688
+        ],
+        "days_ahead": 19,
+        "days_behind": 11
+      }
+    },
+    "wind_q0.75": {
+      "attainable": true,
+      "complete_auction_coverage": true,
+      "auction_days_with_bids": 30,
+      "products": 720,
+      "net_revenue_gbp": 1441177.1197488843,
+      "day_ahead_revenue_gbp": 1648395.7743220825,
+      "imbalance_cashflow_gbp": -207218.65457319826,
+      "fees_gbp": 0.0,
+      "generation_mwh": 31076.79909861363,
+      "revenue_per_generated_mwh_gbp": 46.37469628631016,
+      "matched_benchmark_revenue_gbp": 1412647.2840754886,
+      "matched_incremental_revenue_gbp": 28529.835673395664,
+      "absolute_imbalance_mwh": 4624.61090346636,
+      "mean_absolute_imbalance_mwh_per_interval": 3.2115353496294166,
+      "shortfall_frequency": 0.8715277777777778,
+      "surplus_frequency": 0.1284722222222222,
+      "mean_daily_revenue_gbp": 48039.237324962814,
+      "daily_revenue_std_gbp": 19689.07678482308,
+      "daily_lower_revenue_var_gbp": 14300.030162047718,
+      "daily_lower_tail_revenue_gbp": 9453.870728916789,
+      "daily_incremental_downside_deviation_gbp": 763.5752804991066,
+      "maximum_incremental_drawdown_gbp": 3054.603910649237,
+      "worst_auction_days": [
+        {
+          "date": "2024-04-06",
+          "net_revenue_gbp": 7030.791012351317,
+          "incremental_revenue_gbp": 3133.456294279079
+        },
+        {
+          "date": "2024-04-26",
+          "net_revenue_gbp": 14300.030162047718,
+          "incremental_revenue_gbp": 1451.3831840526434
+        },
+        {
+          "date": "2024-04-07",
+          "net_revenue_gbp": 15825.668961404888,
+          "incremental_revenue_gbp": 168.37204034410814
+        }
+      ],
+      "paired_vs_physical": {
+        "mean_gbp_per_day": 950.9945224465222,
+        "total_gbp": 28529.835673395664,
+        "paired_95pct_interval_gbp_per_day": [
+          446.3082514536452,
+          1456.1414892830328
+        ],
+        "days_ahead": 20,
+        "days_behind": 10
+      }
+    }
+  },
+  "cvar_vs_risk_neutral": {
+    "mean_gbp_per_day": 4851.989684340146,
+    "total_gbp": 145559.69053020436,
+    "paired_95pct_interval_gbp_per_day": [
+      2207.118270424485,
+      7820.963386842073
+    ],
+    "days_ahead": 20,
+    "days_behind": 10
+  },
+  "artifacts": {
+    "settlements.parquet": {
+      "sha256": "b7857267cacf578a4353966946fafbeda71e61d14abca8ffcf61cbd8dd902ba6",
+      "bytes": 1163310
+    },
+    "daily_results.parquet": {
+      "sha256": "2613a7e3ac6496b502bae4ed89de89381770f77094732bb0cbf3298759c6cd9b",
+      "bytes": 46615
+    },
+    "incremental_revenue.png": {
+      "sha256": "6dbd332cd84d73a76be204dd0c15c10522010555bde26e4c5bb5624ca88702e1",
+      "bytes": 106234
+    }
+  }
+}
